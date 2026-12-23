@@ -1,17 +1,8 @@
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { handle } from './game/sync.mjs'
-let value,
-  version = 0
-const store = {
-  read: () => ({ value: structuredClone(value), version }),
-  write: (v, next) => {
-    if (v !== version) return false
-    value = next
-    version++
-    return true
-  },
-}
+import { createStore } from './store.mjs'
+const store = createStore()
 const files = {
   '/': 'web/index.html',
   '/phaser.js': 'node_modules/phaser/dist/phaser.min.js',
