@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Beacon Island</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#play"
+          ><svg viewBox="0 0 32 32" width="38" shape-rendering="crispEdges">
+            <path
+              fill="#51edc9"
+              d="M14 1h4v4h4v4h3v5h-3v4h-4v4h-4v-4h-4v-4H7V9h3V5h4z"
+            />
+            <path fill="#e7fff5" d="M14 5h2v6h-6V9h4z" />
+            <path fill="#189d98" d="M16 11h6v3h-4v4h-2z" />
+            <path fill="#73ebcf" d="M6 19h4v4h12v-4h4v5h4v4H2v-4h4z" /></svg
+          >Beacon Island</a
+        >
+        <nav>
+          <a href="/" class="active">Play</a
+          ><a
+            href="https://github.com/tiberiusnero560/Beacon-Island/blob/main/CONTRIBUTING.md"
+            target="_blank"
+            rel="noopener"
+            >Contribute</a
+          ><a
+            href="https://github.com/tiberiusnero560/Beacon-Island/pulls"
+            target="_blank"
+            rel="noopener"
+            >Pull requests</a
+          >
+        </nav>
+        <div class="right">
+          <span id="online" class="tag">Connecting</span
+          ><button
+            id="sound"
+            title="Toggle sound"
+            aria-label="Toggle sound"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="play">
+        <div class="layout">
+          <div class="frame">
+            <div class="row top">
+              <span class="mono"
+                ><i class="led"></i> <span id="room">ISLAND 01</span></span
+              ><span class="mono" id="round">ROUND 01</span
+              ><button id="expand" aria-label="Fullscreen" title="Fullscreen">
+                <svg
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5" />
+                </svg>
+              </button>
+            </div>
+            <div id="game"><div id="outcome" hidden></div></div>
+            <div class="controls">
+              <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
+              ><span>or click / tap to move</span
+              ><span class="push" id="held">Empty hands</span>
+            </div>
+          </div>
+          <aside>
+            <article id="fishing" hidden></article>
+            <article class="mission">
+              <div class="row">
+                <small>OBJECTIVE</small><strong id="time">05:00</strong>
+              </div>
+              <h1>Light the beacon</h1>
+              <p id="hint">
+                Collect a crystal and bring it to the beacon at the center of
+                the island.
+              </p>
+              <div class="row"><b>Team charge</b><b id="score">0 / 4</b></div>
+              <div id="meter"></div>
+            </article>
+            <article>
+              <div class="row">
+                <small>ISLAND CREW</small><b class="mono" id="count"></b>
+              </div>
+              <div id="crew"></div>
+            </article>
+            <article>
+              <small>ACTIVE PICKUP</small>
+              <div class="row pack">
+                <div class="sprite" id="icon"></div>
+                <div>
+                  <b id="pickup">Aqua Crystal</b>
+                  <div id="credit">Beacon crew · tiberiusnero560</div>
+                </div>
+              </div>
+              <a
+                class="link"
+                href="https://github.com/tiberiusnero560/Beacon-Island"
+                target="_blank"
+                rel="noopener"
+                >Fork the game on GitHub</a
+              >
+            </article>
+          </aside>
+        </div>
+      </section>
+      <footer>
+        BEACON ISLAND <span>/</span> COMMUNITY PLAYTEST
+        <a
+          href="https://github.com/tiberiusnero560/Beacon-Island/issues"
+          target="_blank"
+          rel="noopener"
+          >Report an issue</a
+        >
+      </footer>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <script src="/phaser.js"></script>
+    <script type="module" src="/game.js"></script>
+  </body>
+</html>
